@@ -59,7 +59,7 @@ jobs:
           PY
 
       - name: Set up Gradle 9.7
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.7.0'
 
