@@ -1,0 +1,197 @@
+package org.fossify.messages.activities
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.os.Bundle
+import org.fossify.commons.dialogs.ConfirmationDialog
+import org.fossify.commons.extensions.areSystemAnimationsEnabled
+import org.fossify.commons.extensions.beGoneIf
+import org.fossify.commons.extensions.beVisibleIf
+import org.fossify.commons.extensions.hideKeyboard
+import org.fossify.commons.extensions.viewBinding
+import org.fossify.commons.helpers.NavigationIcon
+import org.fossify.commons.helpers.ensureBackgroundThread
+import org.fossify.messages.R
+import org.fossify.messages.adapters.RecycleBinConversationsAdapter
+import org.fossify.messages.databinding.ActivityRecycleBinConversationsBinding
+import org.fossify.messages.extensions.applyMiuiTopAppBarChrome
+import org.fossify.messages.extensions.config
+import org.fossify.messages.extensions.conversationsDB
+import org.fossify.messages.extensions.emptyMessagesRecycleBin
+import org.fossify.messages.helpers.IS_RECYCLE_BIN
+import org.fossify.messages.helpers.THREAD_ID
+import org.fossify.messages.helpers.THREAD_TITLE
+import org.fossify.messages.helpers.THREAD_NUMBER
+import org.fossify.messages.helpers.PhoneNumberDisplayHelper
+import org.fossify.messages.helpers.YellowPageHelper
+import org.fossify.messages.models.Conversation
+import org.fossify.messages.models.Events
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
+import org.greenrobot.eventbus.ThreadMode
+
+class RecycleBinConversationsActivity : SimpleActivity() {
+    private var bus: EventBus? = null
+    private val binding by viewBinding(ActivityRecycleBinConversationsBinding::inflate)
+
+    @SuppressLint("InlinedApi")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(binding.root)
+        setupOptionsMenu()
+
+        setupEdgeToEdge(
+            padTopSystem = listOf(binding.recycleBinAppbar),
+            padBottomImeAndSystem = listOf(binding.conversationsList),
+        )
+        setupMaterialScrollListener(
+            scrollingView = binding.conversationsList,
+            topAppBar = binding.recycleBinAppbar
+        )
+
+        loadRecycleBinConversations()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        setupTopAppBar(binding.recycleBinAppbar, NavigationIcon.Arrow)
+        applyMiuiTopAppBarChrome(binding.recycleBinAppbar, binding.recycleBinToolbar)
+        loadRecycleBinConversations()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (bus?.isRegistered(recycleBinEventSubscriber) == true) {
+            bus?.unregister(recycleBinEventSubscriber)
+        }
+    }
+
+    private fun setupOptionsMenu() {
+        binding.recycleBinToolbar.inflateMenu(R.menu.recycle_bin_menu)
+        binding.recycleBinToolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.empty_recycle_bin -> removeAll()
+                else -> return@setOnMenuItemClickListener false
+            }
+            return@setOnMenuItemClickListener true
+        }
+    }
+
+    private fun updateOptionsMenu(conversations: ArrayList<Conversation>) {
+        binding.recycleBinToolbar.menu.apply {
+            findItem(R.id.empty_recycle_bin).isVisible = conversations.isNotEmpty()
+        }
+    }
+
+    private fun loadRecycleBinConversations() {
+        ensureBackgroundThread {
+            val conversations = try {
+                conversationsDB.getAllWithMessagesInRecycleBin()
+                    .toMutableList() as ArrayList<Conversation>
+            } catch (e: Exception) {
+                ArrayList()
+            }
+
+            runOnUiThread {
+                setupConversations(conversations)
+            }
+        }
+
+        bus = EventBus.getDefault()
+        try {
+            if (bus?.isRegistered(recycleBinEventSubscriber) == false) {
+                bus?.register(recycleBinEventSubscriber)
+            }
+        } catch (ignored: Throwable) {
+        }
+    }
+
+    private fun removeAll() {
+        ConfirmationDialog(
+            activity = this,
+            message = "",
+            messageId = R.string.empty_recycle_bin_messages_confirmation,
+            positive = org.fossify.commons.R.string.yes,
+            negative = org.fossify.commons.R.string.no
+        ) {
+            ensureBackgroundThread {
+                emptyMessagesRecycleBin()
+                loadRecycleBinConversations()
+            }
+        }
+    }
+
+    private fun getOrCreateConversationsAdapter(): RecycleBinConversationsAdapter {
+        var currAdapter = binding.conversationsList.adapter
+        if (currAdapter == null) {
+            hideKeyboard()
+            currAdapter = RecycleBinConversationsAdapter(
+                activity = this,
+                recyclerView = binding.conversationsList,
+                onRefresh = { notifyDatasetChanged() },
+                itemClick = { handleConversationClick(it) }
+            )
+
+            binding.conversationsList.adapter = currAdapter
+            if (areSystemAnimationsEnabled) {
+                binding.conversationsList.scheduleLayoutAnimation()
+            }
+        }
+        return currAdapter as RecycleBinConversationsAdapter
+    }
+
+    private fun setupConversations(conversations: ArrayList<Conversation>) {
+        val sortedConversations = conversations.sortedWith(
+            compareByDescending<Conversation> { config.pinnedConversations.contains(it.threadId.toString()) }
+                .thenByDescending { it.date }
+        ).toMutableList() as ArrayList<Conversation>
+
+        showOrHidePlaceholder(conversations.isEmpty())
+        updateOptionsMenu(conversations)
+
+        try {
+            getOrCreateConversationsAdapter().apply {
+                updateConversations(sortedConversations)
+            }
+        } catch (ignored: Exception) {
+        }
+    }
+
+    private fun showOrHidePlaceholder(show: Boolean) {
+        binding.conversationsFastscroller.beGoneIf(show)
+        binding.noConversationsPlaceholder.beVisibleIf(show)
+        binding.noConversationsPlaceholder.text = getString(R.string.no_conversations_found)
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private fun notifyDatasetChanged() {
+        getOrCreateConversationsAdapter().notifyDataSetChanged()
+    }
+
+    private fun handleConversationClick(any: Any) {
+        Intent(this, ThreadActivity::class.java).apply {
+            val conversation = any as Conversation
+            putExtra(THREAD_ID, conversation.threadId)
+            val yellow = YellowPageHelper.lookup(this@RecycleBinConversationsActivity, conversation.phoneNumber, conversation.snippet)
+            val isJustNumber = conversation.title.isBlank() ||
+                conversation.title.equals(conversation.phoneNumber, ignoreCase = true) ||
+                conversation.title.replace("+", "").replace(" ", "").replace("-", "").all { it.isDigit() }
+            val titleToPass = if (isJustNumber) {
+                yellow?.brand ?: PhoneNumberDisplayHelper.formatDisplayNumber(conversation.title.ifBlank { conversation.phoneNumber })
+            } else {
+                conversation.title
+            }
+            putExtra(THREAD_TITLE, titleToPass)
+            putExtra(THREAD_NUMBER, conversation.phoneNumber)
+            putExtra(IS_RECYCLE_BIN, true)
+            startActivity(this)
+        }
+    }
+
+    private val recycleBinEventSubscriber = object {
+        @Subscribe(threadMode = ThreadMode.MAIN)
+        fun refreshConversations(@Suppress("unused") event: Events.RefreshConversations) {
+            loadRecycleBinConversations()
+        }
+    }
+}
