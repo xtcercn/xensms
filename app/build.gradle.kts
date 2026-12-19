@@ -219,7 +219,7 @@ dependencies {
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
     testImplementation(libs.androidx.room.testing)
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20261213")
     // JVM screenshot rendering (Robolectric + Compose test), test-only
     testImplementation("org.robolectric:robolectric:4.16.1")
     testImplementation("androidx.compose.ui:ui-test-junit4:1.12.0")
