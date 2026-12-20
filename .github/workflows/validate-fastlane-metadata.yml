@@ -1,8 +1,0 @@
-name: Fastlane metadata validation
-
-on:
-  workflow_dispatch:
-
-jobs:
-  validate:
-    uses: FossifyOrg/.github/.github/workflows/validate-fastlane-metadata.yml@main

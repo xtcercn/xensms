@@ -48,7 +48,7 @@ fun AboutScreenMaterial(
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val info = androidx.compose.runtime.remember(context) { context.packageManager.getPackageInfo(context.packageName, 0) }
-    val links = listOf("GitHub 源码" to "https://github.com/2756826865/android-sms-forwarder", "更新日志" to "app:changelog", "使用声明" to "app:notice", "开源许可" to "app:licenses", "开发者主页" to "https://www.coolapk.com/u/3270136")
+    val links = listOf("GitHub 源码" to "https://github.com/xtcercn/xensms", "更新日志" to "app:changelog", "使用声明" to "app:notice", "开源许可" to "app:licenses")
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
     ExpressiveScaffold(
@@ -114,7 +114,6 @@ fun AboutScreenMaterial(
                         }
                     }
                 )
-                androidx.compose.material3.TextButton(onClick = { onOpenLink("app:qq") }) { Text("加入 QQ 群 · 569321348") }
                 Spacer(
                     Modifier.height(
                         WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +

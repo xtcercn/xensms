@@ -12,12 +12,12 @@
 
 在提交 Bug 报告或功能建议前，请先完成以下检查：
 
-1. **使用最新正式版复现**：请先升级至 [Releases](https://github.com/2756826865/android-sms-forwarder/releases/latest) 中的最新正式版本尝试复现。
+1. **使用最新正式版复现**：请先升级至 [Releases](https://github.com/xtcercn/xensms/releases/latest) 中的最新正式版本尝试复现。
 2. **确认默认短信权限**：若涉及短信收发、过滤或删除，请确认应用已设为系统默认短信 App。
 3. **确认系统基础权限**：确认已授予短信（`RECEIVE_SMS`, `SEND_SMS`, `READ_SMS`）、联系人、电话状态及通知权限。
 4. **后台保活与电池优化**：
    - 小米 (MIUI/HyperOS)、华为 (EMUI/HarmonyOS)、OPPO/vivo 等设备请确认已开启 **「允许自启动」** 与电池 **「无限制 / 允许后台高耗电」**，并在多任务后台给应用加锁。
-5. **搜索已有 Issues**：先搜索现有的 [Issues 列表](https://github.com/2756826865/android-sms-forwarder/issues) 与 [Discussions](https://github.com/2756826865/android-sms-forwarder/discussions)，避免重复提交。
+5. **搜索已有 Issues**：先搜索现有的 [Issues 列表](https://github.com/xtcercn/xensms/issues) 与 [Discussions](https://github.com/xtcercn/xensms/discussions)，避免重复提交。
 
 ---
 

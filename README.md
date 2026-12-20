@@ -1,7 +1,7 @@
-# 默认短信转发网关-SMS Forwarder · Android 
+# xensms · Android 短信转发网关 
 
 <p align="center">
-  <img src="graphics/icon.webp" width="112" alt="SMS Forwarder 图标" />
+  <img src="graphics/icon.webp" width="112" alt="xensms 图标" />
 </p>
 
 <p align="center">
@@ -14,16 +14,16 @@
   ·
   <a href="README.en.md">English</a>
   ·
-  <a href="https://github.com/2756826865/android-sms-forwarder">项目地址</a>
+  <a href="https://github.com/xtcercn/xensms">项目地址</a>
   ·
-  <a href="https://github.com/2756826865/android-sms-forwarder/releases/latest">下载最新版</a>
+  <a href="https://github.com/xtcercn/xensms/releases/latest">下载最新版</a>
   ·
-  <a href="https://github.com/2756826865/android-sms-forwarder/issues">问题反馈</a>
+  <a href="https://github.com/xtcercn/xensms/issues">问题反馈</a>
   ·
   <a href="CUSTOM_BUILD.md">构建说明</a>
 </p>
 
-> 本项目是独立维护的 GPL-3.0 开源分支，不是 Fossify 官方版本，也不隶属于华为、小米、PushPlus 或任何运营商、消息平台。
+> xensms 是独立维护的 GPL-3.0 开源分支，基于 Fossify Messages 及 2756826865 的 android-sms-forwarder fork 二次开发；不是 Fossify 官方版本，也不隶属于华为、小米、PushPlus 或任何运营商、消息平台。
 
 ---
 
@@ -52,7 +52,7 @@
 
 ## 下载与开始使用
 
-1. 从 [GitHub Releases](https://github.com/2756826865/android-sms-forwarder/releases/latest) 下载正式 APK。同签名的正式版升级前先备份配置，再覆盖安装，不要卸载旧版。独立的 `-dev` 测试包不会被覆盖。
+1. 从 [GitHub Releases](https://github.com/xtcercn/xensms/releases/latest) 下载正式 APK。同签名的正式版升级前先备份配置，再覆盖安装，不要卸载旧版。独立的 `-dev` 测试包不会被覆盖。
 2. 按提示授予读取、接收短信等所需权限；需要发送短信时授予发送权限，需要通知时允许通知权限。联系人权限用于姓名和头像显示。
 3. 作为默认短信客户端使用时，在系统中选择本应用为默认短信应用；仅用于转发时，也需检查系统实际授予的接收能力。
 4. 在「通道」创建并配置通道实例，先测试，再设置转发目标与规则。测试任务被提交或通道受理不代表接收端已收到。
@@ -184,7 +184,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/2756826865/android-sms-forwarder.git
+git clone https://github.com/xtcercn/xensms.git
 cd android-sms-forwarder
 
 # 编译 Core Debug APK
@@ -204,8 +204,7 @@ cd android-sms-forwarder
 - 部分 Webhook 及推送通道实现借鉴并优化自 [message-pusher](https://github.com/songquanpeng/message-pusher) 优秀方案。
 
 
-QQ 交流群：**569321348**。开发版可从「设置 → 帮助与反馈」或「关于 → 加入 QQ 群」进入。
 
 - [使用教程](docs/user-guide.md)
 - [版本更新记录](CHANGELOG.md)
-- [正式版本与下载](https://github.com/2756826865/android-sms-forwarder/releases)
+- [正式版本与下载](https://github.com/xtcercn/xensms/releases)

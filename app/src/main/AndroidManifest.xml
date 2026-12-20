@@ -485,7 +485,7 @@
 
         <service
             android:name=".services.NotificationForwardListenerService"
-            android:label="短信转发器 - 通知监听服务"
+            android:label="xensms - 通知监听服务"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="true">
             <intent-filter>
@@ -506,7 +506,7 @@
 
         <service
             android:name=".autofill.SmsAutofillAccessibilityService"
-            android:label="短信转发器 - 验证码自动填充服务"
+            android:label="xensms - 验证码自动填充服务"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>

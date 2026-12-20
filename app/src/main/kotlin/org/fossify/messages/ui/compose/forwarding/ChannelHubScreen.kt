@@ -2640,8 +2640,7 @@ fun ChannelFullTutorialDialog(onDismiss: () -> Unit) {
             "SIM 名称" to "在转发设置分别填写 SIM1 / SIM2 名称和号码。运维链路诊断可查看物理卡槽与订阅 ID 映射；号码可能无法自动读取。未知接收卡不会按订阅 ID 猜成 SIM3。旧历史记录不会自动重写名称。"
         ),
         "交流与反馈" to listOf(
-            "QQ 交流群" to "569321348；也可在关于页面点击群号复制。",
-            "提交 Bug" to "GitHub Issues：2756826865/android-sms-forwarder。请附版本、经典 / 开发版、机型系统、复现步骤、错误状态与脱敏日志；不要公开 Token、授权码、备份文件、完整号码和验证码。"
+            "提交 Bug" to "GitHub Issues：xtcercn/xensms。请附版本、经典 / 开发版、机型系统、复现步骤、错误状态与脱敏日志；不要公开 Token、授权码、备份文件、完整号码和验证码。"
         ),
         "规则" to listOf(
             "匹配内容" to "可以按发件人、正文关键词、正则表达式、接收卡槽等条件筛选短信。",

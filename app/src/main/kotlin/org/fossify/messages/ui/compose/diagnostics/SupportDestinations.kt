@@ -48,16 +48,8 @@ internal fun openSupportDestination(context: Context, destination: String) {
                 showTextDialog(context.getText(resources.first), context.getText(resources.second))
             }
             "app:guide" -> context.startActivity(Intent(context, UserGuideActivity::class.java))
-            "app:qq" -> {
-                (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-                    .setPrimaryClip(ClipData.newPlainText("QQ 交流群", "569321348"))
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(AboutActivity.QQ_GROUP_INVITE))
-                    .addCategory(Intent.CATEGORY_BROWSABLE)
-                try { context.startActivity(Intent(intent).setPackage("com.tencent.mobileqq")) }
-                catch (_: android.content.ActivityNotFoundException) { context.startActivity(intent) }
-            }
             "app:changelog" -> showTextDialog(
-                "1.3.3 更新日志",
+                "更新日志",
                 "• 外观与设置重构：默认升级为「星际钴蓝」美学主题（置顶提供 8 款大师色卡）；设置页采用「方案 A · 标准灰边」卡片与「诊断 / 教程 / 日志 / 关于」分组。\n" +
                     "• 明文备份与全量日志：配置备份统一为不加密标准明文 JSON（完整覆盖通道密钥、规则、远控、保号、工具箱及主题设置）；日志导出升级为 100% 明文全量诊断包（含状态快照、2000 条保留错误码流水、1000 条运行日志与本进程 Logcat）。\n" +
                     "• 通道三胶囊与工具箱：收敛为「通道 / 远程控制 / 工具箱」，通道目录默认展开点击卡片即添，转发规则、消息模板与定期自动保号统一归入工具箱。\n" +
@@ -66,6 +58,6 @@ internal fun openSupportDestination(context: Context, destination: String) {
             else -> context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(destination)))
         }
     } catch (_: Exception) {
-        Toast.makeText(context, if(destination == "app:qq") "无法打开加群链接，群号569321348已复制" else "无法打开，请重试", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, "无法打开，请重试", Toast.LENGTH_LONG).show()
     }
 }

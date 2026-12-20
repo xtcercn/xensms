@@ -1,8 +1,8 @@
 # SMS Forwarder for Android
 
-An independently maintained, open-source SMS client and multi-channel forwarding gateway based on [Fossify Messages](https://github.com/FossifyOrg/Messages).
+An independently maintained, open-source SMS client and multi-channel forwarding gateway based on [Fossify Messages](https://github.com/FossifyOrg/Messages) and the 2756826865 android-sms-forwarder fork.
 
-[简体中文](README.md) · [Download the latest release](https://github.com/2756826865/android-sms-forwarder/releases/latest) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/2756826865/android-sms-forwarder/issues)
+[简体中文](README.md) · [Download the latest release](https://github.com/xtcercn/xensms/releases/latest) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/xtcercn/xensms/issues)
 
 ## What's new in 1.4.0
 

@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 internal fun DeveloperHelpPage(onBack: () -> Unit) {
     val context = LocalContext.current
     var showTutorial by remember { mutableStateOf(false) }
-    val entries = listOf("使用教程与排障" to "app:guide", "常见问题" to "app:faq", "已知问题" to "app:known", "加入 QQ 群 · 569321348" to "app:qq")
+    val entries = listOf("使用教程与排障" to "app:guide", "常见问题" to "app:faq", "已知问题" to "app:known")
     val openEntry: (String) -> Unit = { destination ->
         if (destination == "app:guide") showTutorial = true else openSupportDestination(context, destination)
     }

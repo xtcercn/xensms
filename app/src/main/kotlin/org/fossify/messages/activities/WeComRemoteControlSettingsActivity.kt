@@ -58,7 +58,7 @@ class WeComRemoteControlSettingsActivity : SimpleActivity() {
             toast("正在通过长连接发送测试推送…")
             org.fossify.commons.helpers.ensureBackgroundThread {
                 val runtimeManager = RemoteSourceRuntimeManager.getInstance(applicationContext)
-                val testContent = "【短信转发器 · 企业微信长连接测试】\n连接状态正常，握手与主动消息推送成功！"
+                val testContent = "【xensms · 企业微信长连接测试】\n连接状态正常，握手与主动消息推送成功！"
                 val result = runtimeManager.sendWeComPush("legacy_remote_wecom", chatId, testContent)
                 runOnUiThread {
                     if (result.isSuccess) {

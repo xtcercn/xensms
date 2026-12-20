@@ -14,11 +14,11 @@ body:
     attributes:
       label: "Checklist"
       options:
-        - label: "I can reproduce the bug with the latest version given [here](https://github.com/FossifyOrg/Messages/releases/latest)."
+        - label: "I can reproduce the bug with the latest version given [here](https://github.com/xtcercn/xensms/releases/latest)."
           required: true
-        - label: "I made sure that there are **no existing issues** - [open](https://github.com/FossifyOrg/Messages/issues) or [closed](https://github.com/FossifyOrg/Messages/issues?q=is%3Aissue+is%3Aclosed) - to which I could contribute my information."
+        - label: "I made sure that there are **no existing issues** - [open](https://github.com/xtcercn/xensms/issues) or [closed](https://github.com/xtcercn/xensms/issues?q=is%3Aissue+is%3Aclosed) - to which I could contribute my information."
           required: true
-        - label: "I made sure that there are **no existing discussions** - [open](https://github.com/orgs/FossifyOrg/discussions?discussions_q=is:open+label:messages) or [closed](https://github.com/orgs/FossifyOrg/discussions?discussions_q=is:closed+label:messages) - to which I could contribute my information."
+        - label: "I made sure that there are **no existing discussions** - [open](https://github.com/xtcercn/xensms/discussions) or [closed](https://github.com/xtcercn/xensms/discussions) - to which I could contribute my information."
           required: true
         - label: "I have read the FAQs inside the app (Menu -> About -> FAQs) and my problem isn't listed."
           required: true
@@ -26,7 +26,7 @@ body:
           required: true
         - label: "This issue contains only one bug."
           required: true
-        - label: "I have read and understood the [contribution guidelines](https://github.com/FossifyOrg/Messages/blob/master/CONTRIBUTING.md)."
+        - label: "I have read and understood the [contribution guidelines](https://github.com/xtcercn/xensms/blob/main/CONTRIBUTING.md)."
           required: true
 
   - type: input

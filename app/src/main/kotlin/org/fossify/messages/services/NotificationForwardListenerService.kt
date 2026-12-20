@@ -591,7 +591,7 @@ class NotificationForwardListenerService : NotificationListenerService() {
                 template = config.customTemplate,
                 appName = dummySender,
                 title = "测试好友/群聊",
-                content = "这是一条来自短信转发器的模拟通知转发测试消息，用于验证通道配置与连通性。",
+                content = "这是一条来自xensms的模拟通知转发测试消息，用于验证通道配置与连通性。",
                 packageName = "com.tencent.mm",
                 time = timeStr
             )

@@ -133,7 +133,7 @@ internal fun ThemePreviewCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "短信转发器",
+                            text = "xensms",
                             style = MaterialTheme.typography.bodyMedium,
                             color = colorScheme.onSurface
                         )

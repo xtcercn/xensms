@@ -297,11 +297,10 @@ internal fun SupportDialogsHost(
                         ) {
                             Column {
                                 val aboutLinks = listOf(
-                                    "GitHub 开源仓库" to "https://github.com/2756826865/android-sms-forwarder",
+                                    "GitHub 开源仓库" to "https://github.com/xtcercn/xensms",
                                     "版本更新日志" to "app:changelog",
                                     "使用与免责声明" to "app:notice",
                                     "开源许可协议" to "app:licenses",
-                                    "开发者主页" to "https://www.coolapk.com/u/3270136",
                                 )
                                 aboutLinks.forEach { (label, url) ->
                                     top.yukonga.miuix.kmp.preference.ArrowPreference(
@@ -315,11 +314,6 @@ internal fun SupportDialogsHost(
                                         }
                                     )
                                 }
-                                top.yukonga.miuix.kmp.preference.ArrowPreference(
-                                    title = "加入 QQ 交流群",
-                                    summary = "569321348（点击自动复制群号）",
-                                    onClick = { openSupportDestination(context, "app:qq") }
-                                )
                             }
                         }
                         Spacer(Modifier.height(24.dp))

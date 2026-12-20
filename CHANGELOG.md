@@ -1,4 +1,6 @@
 # Changelog
+
+> xensms 基于 Fossify Messages / 2756826865 android-sms-forwarder 的 GPL-3.0 fork；以下为上游历史记录，链接已去除。
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
@@ -207,7 +209,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 验证情况与已知边界
 
-- 代码基线 `7fe08fa` 的[完整 CI](https://github.com/2756826865/android-sms-forwarder/actions/runs/41433944113)成功，签名 APK 构建和既定证书指纹校验通过。
+- 代码基线 `7fe08fa` 的完整 CI成功，签名 APK 构建和既定证书指纹校验通过。
 - Android 15/16 各 33 项测试通过，无失败、错误或跳过；包含旧服务迁移、单条常驻通知、短信处理通知保护、远程来源保留服务和全部关闭退出。
 - 69 项 SQL、25 个只读 UI 补偿模拟场景、18 个联系人补全故障场景，以及单元回归通过。主机测试模拟 Android/Room/WorkManager 边界，不发送真实短信。
 - 静态检查使用相同配置对比修补前后，没有新增文件/规则告警；历史 Detekt 告警未清零，未宣称 Detekt/Lint 全绿。
@@ -244,7 +246,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 验证状态与已知限制
 
-- 构建 #178 对应提交 [`31aed40`](https://github.com/2756826865/android-sms-forwarder/commit/31aed4006ea537ac63ba26e12e400bca641f2a9c)，[Actions 构建已完成](https://github.com/2756826865/android-sms-forwarder/actions/runs/40473418140)。本工作区后续修改不自动包含在该 APK 内。
+- 构建 #178 对应提交 `31aed40`，Actions 构建已完成。本工作区后续修改不自动包含在该 APK 内。
 - Android 17 / HyperOS 真机排查发现：ADB 可查询到 **30443 条**系统短信，而此前应用同步日志仅读取 **1310 条**，且部分最新会话未显示。已加入读取调整和诊断，但**尚无足够证据宣布全量同步完整性已修复**，也未证实厂商存在固定 1310 条查询上限。
 - 发布准备中修正旧已读状态覆盖新未读的问题；标记已读不再更新会话时间，空游标或异常记录不再标记全量成功。上述行为仍需真机回归，构建不代表真机验收。
 
@@ -737,7 +739,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 问题修复 (Fixed)
 - **彻底解决 Android 10/11 闪退顽疾**：
-  - 修复了华为 nova 5z、红米 9a 等 Android 10/11 机型上因 EventBus 反射扫描 Activity 继承树缺失 `PictureInPictureUiState` 类而引发 `NoClassDefFoundError` 崩溃的问题（关联 GitHub Issue [#20](https://github.com/2756826865/android-sms-forwarder/issues/20)）。
+  - 修复了华为 nova 5z、红米 9a 等 Android 10/11 机型上因 EventBus 反射扫描 Activity 继承树缺失 `PictureInPictureUiState` 类而引发 `NoClassDefFoundError` 崩溃的问题（关联 GitHub Issue #20）。
   - 重构为独立轻量监听器与全局 Throwable 双重兜底架构。
 - **网络与接口容错增强**：
   - 修复了部分 Webhook 服务返回 HTTP 204 No Content 空响应时误判失败的问题。

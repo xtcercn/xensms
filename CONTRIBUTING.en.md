@@ -12,12 +12,12 @@ Thank you for your interest in improving **SMS Forwarder**! This project is an i
 
 Before creating a bug report or feature request, please verify the following:
 
-1. **Reproduce on Latest Official Release**: Please test against the latest build from [Releases](https://github.com/2756826865/android-sms-forwarder/releases/latest).
+1. **Reproduce on Latest Official Release**: Please test against the latest build from [Releases](https://github.com/xtcercn/xensms/releases/latest).
 2. **Default SMS App Status**: If your issue involves SMS sending/receiving, filtering, or deletion, ensure the app is designated as the system default SMS client.
 3. **Core Permissions Granted**: Verify that SMS (`RECEIVE_SMS`, `SEND_SMS`, `READ_SMS`), Contacts, Phone State, and Notification permissions are allowed.
 4. **OEM Background & Battery Whitelist**:
    - On Xiaomi (MIUI/HyperOS), Huawei (EMUI/HarmonyOS), OPPO/vivo, ensure **「Auto-start」** is enabled, Battery is set to **「Unrestricted / Allow Background High Power Consumption」**, and the app is locked in the Recent Tasks multitasking view.
-5. **Search Existing Issues**: Search the [Issue Tracker](https://github.com/2756826865/android-sms-forwarder/issues) and [Discussions](https://github.com/2756826865/android-sms-forwarder/discussions) to avoid duplicate reports.
+5. **Search Existing Issues**: Search the [Issue Tracker](https://github.com/xtcercn/xensms/issues) and [Discussions](https://github.com/xtcercn/xensms/discussions) to avoid duplicate reports.
 
 ---
 
