@@ -60,6 +60,59 @@
                     android:inputType="text" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="16dp"
+                android:background="#E0E0E0" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="验证码专用机器人"
+                android:textSize="18sp"
+                android:textColor="#111111"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="全部短信走上方群机器人；验证码短信额外走这个独立机器人，发高亮卡片（标题含验证码，手表抬腕可见，长按代码块复制）。填另一个群的自定义机器人 Webhook。"
+                android:textColor="@color/miui_secondary_text"
+                android:textSize="12sp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/feishu_otp_enabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="启用验证码专用转发"
+                android:textColor="#111111" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="验证码机器人 Webhook 地址">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/feishu_otp_webhook"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="验证码机器人签名密钥（可选）">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/feishu_otp_secret"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

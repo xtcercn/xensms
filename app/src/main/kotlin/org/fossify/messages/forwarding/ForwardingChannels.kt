@@ -13,6 +13,7 @@ object ForwardingChannels {
     const val FEISHU_APP = "feishu_app"
     const val FEISHU_BOT = "feishu_bot"
     const val FEISHU = "feishu"
+    const val FEISHU_OTP = "feishu_otp"
     const val DINGTALK = "dingtalk"
     const val BARK = "bark"
     const val WEBSOCKET = "websocket"
@@ -30,13 +31,13 @@ object ForwardingChannels {
 
     val networkChannels = setOf(
         PUSHPLUS, WXPUSHER, WECHAT_TEST, QQ, WECOM_APP, WECOM, WECOM_BOT, WECOM_STREAM,
-        FEISHU_APP, FEISHU_BOT, FEISHU, DINGTALK, BARK, WEBSOCKET,
+        FEISHU_APP, FEISHU_BOT, FEISHU, FEISHU_OTP, DINGTALK, BARK, WEBSOCKET,
         TELEGRAM, DISCORD, TENCENT_CLOUD, EMAIL, CUSTOM_WEBHOOK, GOTIFY, NTFY, SERVERCHAN3, MQTT
     )
 
     val allRuleChannels = listOf(
         PUSHPLUS, WXPUSHER, WECHAT_TEST, QQ, WECOM_APP, WECOM_BOT, WECOM_STREAM,
-        FEISHU_APP, FEISHU_BOT, DINGTALK, BARK, WEBSOCKET,
+        FEISHU_APP, FEISHU_BOT, FEISHU_OTP, DINGTALK, BARK, WEBSOCKET,
         TELEGRAM, DISCORD, TENCENT_CLOUD, EMAIL, SMS_DIRECT, CUSTOM_WEBHOOK, CHANNEL_GROUP, GOTIFY, NTFY, SERVERCHAN3, MQTT
     )
 
@@ -54,6 +55,7 @@ object ForwardingChannels {
         WECOM_STREAM -> "企业微信智能机器人 (长连接)"
         FEISHU_APP -> "飞书自建应用"
         FEISHU, FEISHU_BOT -> "飞书群机器人"
+        FEISHU_OTP -> "飞书验证码专用机器人"
         DINGTALK -> "钉钉群机器人"
         BARK -> "Bark (iOS)"
         WEBSOCKET -> "WebSocket 客户端"

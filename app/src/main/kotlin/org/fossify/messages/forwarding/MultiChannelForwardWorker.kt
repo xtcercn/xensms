@@ -734,6 +734,24 @@ class MultiChannelForwardWorker(
         if (shouldRun(ForwardingChannels.FEISHU_BOT, config.feishuEnabled)) runChannel("飞书群机器人", ForwardingChannels.FEISHU_BOT) {
             sendFeishu(config.feishuWebhook(), config.feishuSecret(), textOnlyContent, title, rawSmsForExtract, config.richBotCardEnabled, maskOtp)
         }
+        if (shouldRun(ForwardingChannels.FEISHU_OTP, config.feishuOtpEnabled)) {
+            val otpCode = if (maskOtp) null else org.fossify.messages.autofill.VerificationCodeExtractor
+                .extractCode(rawSmsForExtract.ifBlank { body })
+            if (!otpCode.isNullOrBlank()) {
+                runChannel("飞书验证码专用机器人", ForwardingChannels.FEISHU_OTP) {
+                    sendFeishuOtp(
+                        webhook = config.feishuOtpWebhook(),
+                        secret = config.feishuOtpSecret(),
+                        code = otpCode,
+                        source = sender.ifBlank { title },
+                        receivedAt = receivedAt,
+                        content = textOnlyContent,
+                    )
+                }
+            } else {
+                skippedReasons += "非验证码短信，跳过飞书验证码专用机器人"
+            }
+        }
         if (shouldRun(ForwardingChannels.DINGTALK, config.dingTalkEnabled)) runChannel("钉钉群机器人", ForwardingChannels.DINGTALK) {
             sendDingTalk(config.dingTalkWebhook(), config.dingTalkSecret(), textOnlyContent, title, rawSmsForExtract, config.richBotCardEnabled, maskOtp)
         }
@@ -1220,6 +1238,33 @@ class MultiChannelForwardWorker(
         val code = if (result.has("StatusCode")) result.optInt("StatusCode", -1) else result.optInt("code", -1)
         check(code == 0) {
             result.optString("msg", result.optString("StatusMessage", "飞书接口拒绝请求")) + "（错误码 $code）"
+        }
+    }
+
+    private fun sendFeishuOtp(
+        webhook: String,
+        secret: String,
+        code: String,
+        source: String,
+        receivedAt: Long,
+        content: String,
+    ) {
+        requireHttps(webhook)
+        val timeText = java.text.SimpleDateFormat("MM-dd HH:mm:ss", java.util.Locale.CHINA)
+            .format(java.util.Date(receivedAt))
+        val payload = RichCardFormatter.buildFeishuOtpPayload(code, source, timeText, content)
+        if (secret.isNotBlank()) {
+            val timestamp = System.currentTimeMillis() / 1000
+            val stringToSign = "$timestamp\n$secret"
+            val mac = Mac.getInstance("HmacSHA256")
+            mac.init(SecretKeySpec(stringToSign.toByteArray(StandardCharsets.UTF_8), "HmacSHA256"))
+            val sign = Base64.encodeToString(mac.doFinal(ByteArray(0)), Base64.NO_WRAP)
+            payload.put("timestamp", timestamp.toString()).put("sign", sign)
+        }
+        val result = postJson(webhook, payload)
+        val resultCode = if (result.has("StatusCode")) result.optInt("StatusCode", -1) else result.optInt("code", -1)
+        check(resultCode == 0) {
+            result.optString("msg", result.optString("StatusMessage", "飞书验证码机器人拒绝请求")) + "（错误码 $resultCode）"
         }
     }
 

@@ -53,6 +53,9 @@ class FeishuSettingsActivity : SimpleActivity() {
         feishuEnabled.isChecked = forwardingConfig.feishuEnabled
         feishuWebhook.setText(forwardingConfig.feishuWebhook())
         feishuSecret.setText(forwardingConfig.feishuSecret())
+        feishuOtpEnabled.isChecked = forwardingConfig.feishuOtpEnabled
+        feishuOtpWebhook.setText(forwardingConfig.feishuOtpWebhook())
+        feishuOtpSecret.setText(forwardingConfig.feishuOtpSecret())
         feishuTestSender.setText("10086")
         feishuTestBody.setText("这是一条飞书转发测试消息")
     }
@@ -64,8 +67,16 @@ class FeishuSettingsActivity : SimpleActivity() {
             toast("请填写 Webhook 地址")
             return false
         }
+        val otpWebhook = binding.feishuOtpWebhook.text?.toString().orEmpty().trim()
+        val otpSecret = binding.feishuOtpSecret.text?.toString().orEmpty().trim()
+        if (binding.feishuOtpEnabled.isChecked && otpWebhook.isBlank()) {
+            toast("请填写验证码机器人 Webhook 地址")
+            return false
+        }
         forwardingConfig.feishuEnabled = binding.feishuEnabled.isChecked
         forwardingConfig.saveFeishu(webhook, secret)
+        forwardingConfig.feishuOtpEnabled = binding.feishuOtpEnabled.isChecked
+        forwardingConfig.saveFeishuOtp(otpWebhook, otpSecret)
         return true
     }
 }

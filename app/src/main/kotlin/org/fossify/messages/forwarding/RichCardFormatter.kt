@@ -183,4 +183,57 @@ internal object RichCardFormatter {
             .put("msg_type", "interactive")
             .put("card", card)
     }
+
+    /**
+     * 验证码专用高亮卡片：标题行「验证码 123456 · 来源」保证手表/通知预览抬腕可见；
+     * 正文验证码大字 + 代码块（Lark 内长按代码块即可复制；自定义机器人 webhook 无回调，
+     * 卡片按钮无法直接写剪贴板，故用代码块长按复制方案）。
+     */
+    fun buildFeishuOtpPayload(
+        code: String,
+        source: String,
+        timeText: String,
+        content: String,
+    ): JSONObject {
+        val safeSource = source.replace('\r', ' ').replace('\n', ' ').trim().ifBlank { "未知来源" }
+        val elements = JSONArray()
+        elements.put(
+            JSONObject().put("tag", "div").put(
+                "text",
+                JSONObject().put("tag", "lark_md")
+                    .put("content", "# 🔑 验证码\n\n# `$code`")
+            )
+        )
+        elements.put(
+            JSONObject().put("tag", "note").put(
+                "elements",
+                JSONArray().put(
+                    JSONObject().put("tag", "plain_text")
+                        .put("content", "长按上方验证码代码块即可复制 · 来源：$safeSource · $timeText")
+                )
+            )
+        )
+        elements.put(JSONObject().put("tag", "hr"))
+        elements.put(
+            JSONObject().put("tag", "div").put(
+                "text",
+                JSONObject().put("tag", "lark_md").put("content", content)
+            )
+        )
+        val card = JSONObject()
+            .put(
+                "header",
+                JSONObject()
+                    .put("template", "red")
+                    .put(
+                        "title",
+                        JSONObject().put("tag", "plain_text")
+                            .put("content", "验证码 $code · $safeSource".take(100))
+                    )
+            )
+            .put("elements", elements)
+        return JSONObject()
+            .put("msg_type", "interactive")
+            .put("card", card)
+    }
 }

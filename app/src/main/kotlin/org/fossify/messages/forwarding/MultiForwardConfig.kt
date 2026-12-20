@@ -45,6 +45,7 @@ class MultiForwardConfig(
     var weComBotEnabled by booleanPreference(KEY_WECOM_BOT_ENABLED)
     var feishuAppEnabled by booleanPreference(KEY_FEISHU_APP_ENABLED)
     var feishuEnabled by booleanPreference(KEY_FEISHU_ENABLED)
+    var feishuOtpEnabled by booleanPreference(KEY_FEISHU_OTP_ENABLED)
     var dingTalkEnabled by booleanPreference(KEY_DINGTALK_ENABLED)
     var barkEnabled by booleanPreference(KEY_BARK_ENABLED)
     var barkAllowHttp by booleanPreference(KEY_BARK_ALLOW_HTTP)
@@ -424,6 +425,14 @@ class MultiForwardConfig(
     fun feishuWebhook() = getSecret(KEY_FEISHU_WEBHOOK)
     fun feishuSecret() = getSecret(KEY_FEISHU_SECRET)
 
+    // 7b. 飞书验证码专用机器人（独立 webhook，仅验证码短信高亮卡片）
+    fun saveFeishuOtp(webhook: String, secret: String) {
+        saveSecret(KEY_FEISHU_OTP_WEBHOOK, webhook)
+        saveSecret(KEY_FEISHU_OTP_SECRET, secret)
+    }
+    fun feishuOtpWebhook() = getSecret(KEY_FEISHU_OTP_WEBHOOK)
+    fun feishuOtpSecret() = getSecret(KEY_FEISHU_OTP_SECRET)
+
     // 8. 钉钉群机器人
     fun saveDingTalk(webhook: String, secret: String) {
         saveSecret(KEY_DINGTALK_WEBHOOK, webhook)
@@ -704,6 +713,7 @@ class MultiForwardConfig(
             ForwardingChannels.WECOM_BOT -> weComBotEnabled
             ForwardingChannels.FEISHU_APP -> feishuAppEnabled
             ForwardingChannels.FEISHU, ForwardingChannels.FEISHU_BOT -> feishuEnabled
+            ForwardingChannels.FEISHU_OTP -> feishuOtpEnabled
             ForwardingChannels.DINGTALK -> dingTalkEnabled
             ForwardingChannels.BARK -> barkEnabled
             ForwardingChannels.WEBSOCKET -> websocketEnabled
@@ -864,6 +874,7 @@ class MultiForwardConfig(
             ForwardingChannels.WECOM_BOT -> weComBotEnabled = enabled
             ForwardingChannels.FEISHU_APP -> feishuAppEnabled = enabled
             ForwardingChannels.FEISHU, ForwardingChannels.FEISHU_BOT -> feishuEnabled = enabled
+            ForwardingChannels.FEISHU_OTP -> feishuOtpEnabled = enabled
             ForwardingChannels.DINGTALK -> dingTalkEnabled = enabled
             ForwardingChannels.BARK -> barkEnabled = enabled
             ForwardingChannels.WEBSOCKET -> websocketEnabled = enabled
@@ -890,6 +901,7 @@ class MultiForwardConfig(
         if (weComBotEnabled) add(ForwardingChannels.WECOM_BOT)
         if (feishuAppEnabled) add(ForwardingChannels.FEISHU_APP)
         if (feishuEnabled) add(ForwardingChannels.FEISHU_BOT)
+        if (feishuOtpEnabled) add(ForwardingChannels.FEISHU_OTP)
         if (dingTalkEnabled) add(ForwardingChannels.DINGTALK)
         if (barkEnabled) add(ForwardingChannels.BARK)
         if (websocketEnabled) add(ForwardingChannels.WEBSOCKET)
@@ -1036,6 +1048,9 @@ class MultiForwardConfig(
         private const val KEY_FEISHU_ENABLED = "feishu_enabled"
         private const val KEY_FEISHU_WEBHOOK = "feishu_webhook"
         private const val KEY_FEISHU_SECRET = "feishu_secret"
+        private const val KEY_FEISHU_OTP_ENABLED = "feishu_otp_enabled"
+        private const val KEY_FEISHU_OTP_WEBHOOK = "feishu_otp_webhook"
+        private const val KEY_FEISHU_OTP_SECRET = "feishu_otp_secret"
         private const val KEY_DINGTALK_ENABLED = "dingtalk_enabled"
         private const val KEY_DINGTALK_WEBHOOK = "dingtalk_webhook"
         private const val KEY_DINGTALK_SECRET = "dingtalk_secret"
