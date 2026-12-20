@@ -110,7 +110,7 @@ internal fun SchemeASettingsHome(
     val (keepAliveSummary, isKeepAliveReady) = remember(resumeTick) {
         val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
         val batteryOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            pm?.isIgnoringBatteryOptimizations(context.packageName) == true
+            runCatching { pm?.isIgnoringBatteryOptimizations(context.packageName) == true }.getOrDefault(false)
         } else true
         val smsOk = DeviceCompatHelper.isDefaultSmsApp(context)
         val text = when {

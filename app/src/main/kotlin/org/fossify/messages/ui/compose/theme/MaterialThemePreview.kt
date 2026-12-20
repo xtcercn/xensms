@@ -152,7 +152,7 @@ internal fun ThemePreviewCard(
                             containerColor = colorScheme.secondaryContainer,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(40.dp),
+                                .height(44.dp),
                             shape = RoundedCornerShape(8.dp),
                             content = { }
                         )
@@ -199,7 +199,7 @@ internal fun ThemePreviewCard(
                     ) {
                         Row(
                             modifier = Modifier
-                                .height(40.dp)
+                                .height(44.dp)
                                 .fillMaxWidth()
                                 .padding(horizontal = 8.dp),
                             verticalAlignment = Alignment.CenterVertically

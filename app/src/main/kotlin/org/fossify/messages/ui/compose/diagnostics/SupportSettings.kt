@@ -135,7 +135,7 @@ internal fun SupportDialogsHost(
     if (logsOpen) {
         AlertDialog(
             modifier = Modifier.navigationBarsPadding(),
-            shape = RoundedCornerShape(22.dp),
+            shape = RoundedCornerShape(20.dp),
             containerColor = MaterialTheme.colorScheme.surface,
             onDismissRequest = onDismissLogs,
             title = {

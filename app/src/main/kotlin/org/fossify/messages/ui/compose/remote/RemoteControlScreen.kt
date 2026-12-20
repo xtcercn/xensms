@@ -282,6 +282,7 @@ fun RemoteControlScreen(
 
     sourcePendingDelete?.let { pending ->
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { sourcePendingDelete = null },
             title = { Text("删除远程来源？", fontWeight = FontWeight.Bold) },
@@ -656,6 +657,7 @@ private fun RemoteSourceTypePickerDialog(
 ) {
     val isDark = org.fossify.messages.ui.compose.theme.LocalGatewayDark.current
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         onDismissRequest = onDismiss,
         title = {
             Column {
@@ -1092,6 +1094,7 @@ private fun RemoteSourceEditDialog(
     val scrollState = rememberScrollState()
 
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = {
@@ -1752,6 +1755,7 @@ internal fun LocalHttpApiSettingsDialog(
     var saving by remember { mutableStateOf(false) }
 
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = { Text("🌐 内置局域网 / Tailscale HTTP API", fontWeight = FontWeight.Bold) },
@@ -1875,6 +1879,7 @@ private fun ReceiptSettingsDialog(
     }
 
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = { Text("发送回执", fontWeight = FontWeight.Bold) },

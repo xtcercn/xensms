@@ -640,6 +640,7 @@ fun RuleEditorScreen(
 
     if (showExitConfirmDialog) {
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { showExitConfirmDialog = false },
             title = { Text("放弃未保存的修改？") },

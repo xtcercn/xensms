@@ -55,14 +55,14 @@ val GatewayPurpleOnDark = Color(0xFFCE93D8)
 val GatewayPurple = Color(0xFF6A1B9A)
 
 // Dark Palette (还原原有深色体系)
-val DarkPrimary = Color(0xFF9DBEDE)
-val DarkOnPrimary = Color(0xFF0A2239)
-val DarkPrimaryContainer = Color(0xFF1D3E5F)
-val DarkOnPrimaryContainer = Color(0xFFD6E4F2)
+val DarkPrimary = Color(0xFFF2A900)
+val DarkOnPrimary = Color(0xFF081C33)
+val DarkPrimaryContainer = Color(0xFF3A2E0A)
+val DarkOnPrimaryContainer = Color(0xFFFFE3A3)
 val DarkSecondary = Color(0xFFC9BBA3)
-val DarkBackground = Color(0xFF0B1017)
-val DarkSurface = Color(0xFF141C26)
-val DarkSurfaceVariant = Color(0xFF2A3542)
+val DarkBackground = Color(0xFF060D18)
+val DarkSurface = Color(0xFF132038)
+val DarkSurfaceVariant = Color(0xFF1C2E4A)
 val DarkOutline = Color(0xFF8A94A3)
 
 // Light Palette (底色与卡片完全还原回原有层次体系，主品牌色保留经典翡翠绿)
@@ -148,7 +148,7 @@ fun GatewayTheme(
     }
     val saved = state.value
     val settings = if (saved.dynamic && Build.VERSION.SDK_INT < 31) saved.copy(dynamic = false) else saved
-    val dark = when (settings.mode) { 1 -> false; 2 -> true; else -> darkTheme }
+    val dark = true // xensms B style: deep navy glass, always dark
     val activity = androidx.activity.compose.LocalActivity.current
     androidx.compose.runtime.SideEffect {
         activity?.window?.let { window ->
@@ -163,19 +163,19 @@ fun GatewayTheme(
         1 -> Color(0xFF0F8A5F)
         2 -> Color(0xFF5B5BD6)
         3 -> Color(0xFFD97706)
-        else -> Color(DEFAULT_AESTHETIC_KEY_COLOR)
+        else -> Color(0xFFF2A900)
     }
     val accent = if (settings.keyColor != 0) Color(settings.keyColor) else fallbackAccent
     val neutralPage = when {
-        dark && settings.amoled -> Color.Black
-        dark -> Color(0xFF0B1017)
+        dark && settings.amoled -> Color(0xFF04080F)
+        dark -> Color(0xFF060D18)
         settings.coui -> Color(0xFFF0F1F3)
         else -> Color(0xFFF5F1E8)
     }
     val neutralCard = when {
         !dark -> Color.White
-        settings.amoled -> Color(0xFF12151A)
-        else -> Color(0xFF141C26)
+        settings.amoled -> Color(0xFF0D1828)
+        else -> Color(0xFF132038)
     }
     val colorScheme = if (settings.dynamic && Build.VERSION.SDK_INT >= 31) {
         // Keep all paired system roles; never mix a previous manual seed into Monet containers.
@@ -244,17 +244,17 @@ fun GatewayTheme(
             )
             top.yukonga.miuix.kmp.theme.MiuixTheme(colors = miuix) {
             MaterialTheme(typography = gatewayTypography(settings), shapes = androidx.compose.material3.Shapes(
-                extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(10),
-                small = androidx.compose.foundation.shape.RoundedCornerShape(14),
-                medium = androidx.compose.foundation.shape.RoundedCornerShape(20),
-                large = androidx.compose.foundation.shape.RoundedCornerShape(28),
-                extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(36)
+                extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(8),
+                small = androidx.compose.foundation.shape.RoundedCornerShape(12),
+                medium = androidx.compose.foundation.shape.RoundedCornerShape(16),
+                large = androidx.compose.foundation.shape.RoundedCornerShape(20),
+                extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(24)
             ), colorScheme = colorScheme.copy(
                 background = neutralPage,
                 surface = neutralCard,
                 surfaceBright = neutralCard,
                 surfaceContainer = neutralPage,
-                outlineVariant = if (dark) Color(0xFF26303E) else Color(0xFFE3DAC6),
+                outlineVariant = if (dark) Color(0xFF2A4066) else Color(0xFFE3DAC6),
                 onBackground = neutralText,
                 onSurface = neutralText,
                 onSurfaceVariant = if (dark) Color(0xFFA8A294) else Color(0xFF6B6557)

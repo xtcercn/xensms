@@ -76,6 +76,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -500,7 +502,7 @@ private fun HeaderPill(
         onClick = onClick,
         shape = RoundedCornerShape(18.dp),
         color = containerColor,
-        modifier = Modifier.height(34.dp)
+        modifier = Modifier.height(44.dp)
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp)) {
             Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = contentColor, maxLines = 1, softWrap = false)
@@ -533,7 +535,7 @@ private fun ChannelNavChip(
             androidx.compose.material3.MaterialTheme.colorScheme.surface
         },
         border = BorderStroke(1.dp, if (selected) BrandGreen else if (isDark) DarkOutline else OutlineSoft),
-        modifier = Modifier.height(36.dp)
+        modifier = Modifier.height(44.dp)
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 14.dp)) {
             Text(
@@ -764,7 +766,7 @@ fun ChannelHubScreen(
                             },
                             shape = RoundedCornerShape(18.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
-                            modifier = Modifier.height(34.dp),
+                            modifier = Modifier.height(44.dp),
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                         ) {
                             Text("+ 添加", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary, maxLines = 1, softWrap = false)
@@ -795,7 +797,7 @@ fun ChannelHubScreen(
                             androidx.compose.material3.MaterialTheme.colorScheme.surface
                         },
                         border = BorderStroke(1.dp, if (selected) BrandGreen else if (isDark) DarkOutline else OutlineSoft),
-                        modifier = Modifier.weight(1f).height(38.dp)
+                        modifier = Modifier.weight(1f).height(44.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
                             Text(
@@ -1176,7 +1178,7 @@ fun ChannelHubScreen(
                                                     onClick = { instanceToDelete = instance },
                                                     shape = RoundedCornerShape(12.dp),
                                                     border = BorderStroke(1.dp, GatewayRed.copy(alpha = 0.4f)),
-                                                    modifier = Modifier.height(32.dp),
+                                                    modifier = Modifier.height(44.dp),
                                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
                                                 ) {
                                                     Text("删除", fontSize = 11.5.sp, color = GatewayRed)
@@ -1187,7 +1189,7 @@ fun ChannelHubScreen(
                                                     onClick = { editingInstance = instance },
                                                     shape = RoundedCornerShape(12.dp),
                                                     border = BorderStroke(1.dp, if (isDark) DarkOutline else OutlineSoft),
-                                                    modifier = Modifier.height(32.dp),
+                                                    modifier = Modifier.height(44.dp),
                                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
                                                 ) {
                                                     Text("⚙️ 编辑", fontSize = 11.5.sp, color = primaryTextColor)
@@ -1211,7 +1213,7 @@ fun ChannelHubScreen(
                                                     },
                                                     shape = RoundedCornerShape(12.dp),
                                                     colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
-                                                    modifier = Modifier.height(32.dp),
+                                                    modifier = Modifier.height(44.dp),
                                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                                                     enabled = !isTesting
                                                 ) {
@@ -1293,7 +1295,7 @@ fun ChannelHubScreen(
                                         modifier = Modifier
                                             .align(Alignment.CenterEnd)
                                             .width(56.dp)
-                                            .height(36.dp)
+                                            .height(44.dp)
                                             .background(
                                                 Brush.horizontalGradient(
                                                     listOf(
@@ -1416,6 +1418,7 @@ fun ChannelHubScreen(
     instanceToDelete?.let { inst ->
         val referencingRules = remember(inst.id) { channelRepo.getReferencingRules(inst.id) }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onDismissRequest = { if (!writing) instanceToDelete = null },
             title = { Text("删除通道？") },
             text = {
@@ -1508,7 +1511,7 @@ private fun LegacyFeatureEntry(
                     onClick = onClick,
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
-                    modifier = Modifier.height(40.dp)
+                    modifier = Modifier.height(44.dp)
                 ) {
                     Text(actionText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 }
@@ -1849,19 +1852,44 @@ fun InstanceEditorDialog(
         )
     }
 
-    AlertDialog(
-        modifier = Modifier.navigationBarsPadding(),
+    Dialog(
         onDismissRequest = onDismiss,
-        title = {
-            Text(if (isEditing) "⚙️ 编辑通道实例" else "✨ 添加新通道实例")
-        },
-        text = {
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 24.dp)
+                .navigationBarsPadding()
+                .imePadding()
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                // 墨蓝标题栏（内圆角 = 外圆角 20 - 内边距，避免圆角盖住按钮）
+                Surface(
+                    color = Color(0xFF14365E),
+                    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
+                        Text(
+                            if (isEditing) "编辑通道实例" else "添加新通道实例",
+                            color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            getChannelTypeDefinition(selectedType)?.name ?: "通道配置",
+                            color = Color(0xFFF2A900), fontSize = 12.sp
+                        )
+                    }
+                }
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .weight(1f, fill = false)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 TextButton(onClick = { showSecrets = !showSecrets }) {
                     Text(if (showSecrets) "隐藏密钥与授权码" else "显示密钥与授权码")
@@ -2548,18 +2576,16 @@ fun InstanceEditorDialog(
                     )
                 }
             }
-        },
-        confirmButton = {
-            Button(
-                onClick = { onSaved(currentInstance()) },
-                enabled = !saving && !isTesting && hasRequiredConfiguration()
+            HorizontalDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(if (saving) "保存中…" else "保存实例")
-            }
-        },
-        dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = onDismiss, enabled = !saving && !isTesting) { Text("取消") }
+                TextButton(
+                    onClick = onDismiss, enabled = !saving && !isTesting,
+                    modifier = Modifier.height(48.dp)
+                ) { Text("取消") }
                 OutlinedButton(
                     onClick = {
                         val snapshot = currentInstance()
@@ -2578,7 +2604,9 @@ fun InstanceEditorDialog(
                             }
                         }
                     },
-                    enabled = !saving && !isTesting && hasRequiredConfiguration()
+                    enabled = !saving && !isTesting && hasRequiredConfiguration(),
+                    modifier = Modifier.weight(1f).height(48.dp),
+                    shape = RoundedCornerShape(12.dp)
                 ) {
                     if (isTesting) {
                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
@@ -2586,9 +2614,19 @@ fun InstanceEditorDialog(
                         Text("测试")
                     }
                 }
+                Button(
+                    onClick = { onSaved(currentInstance()) },
+                    enabled = !saving && !isTesting && hasRequiredConfiguration(),
+                    modifier = Modifier.weight(1.2f).height(48.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF2A900), contentColor = Color(0xFF081C33))
+                ) {
+                    Text(if (saving) "保存中…" else "保存实例", fontWeight = FontWeight.Bold)
+                }
             }
         }
-    )
+    }
+    }
 }
 
 @Composable
@@ -2713,6 +2751,7 @@ fun ChannelFullTutorialDialog(onDismiss: () -> Unit) {
     var selectedPage by remember { mutableStateOf<String?>(null) }
 
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = {
@@ -2861,6 +2900,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
     }
 
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = {
@@ -3240,7 +3280,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
                                             }
                                         },
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(30.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Text(if (rootCheckRunning) "检测…" else "检测 Root", fontSize = 11.sp)
                                     }
@@ -3256,7 +3296,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
                                             }
                                         },
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(30.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Text("只读诊断", fontSize = 11.sp)
                                     }
@@ -3276,7 +3316,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
                                         },
                                         colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(30.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Text("🚀 Root 强制修复", fontSize = 11.sp)
                                     }
@@ -3294,7 +3334,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
                                             shizukuStatusText = status.detail
                                         },
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(30.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Text("检查状态", fontSize = 11.sp)
                                     }
@@ -3306,7 +3346,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
                                             shizukuStatusText = status.detail
                                         },
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(30.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Text("申请授权", fontSize = 11.sp)
                                     }
@@ -3332,7 +3372,7 @@ fun ForwardSettingsDialog(onDismiss: () -> Unit) {
                                         },
                                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(30.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Text("⚡ Shizuku 强制修复", fontSize = 11.sp)
                                     }

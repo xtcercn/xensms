@@ -14,12 +14,12 @@ class BackgroundExecutionCompat(private val profile: DeviceProfile) {
 
     fun isBatteryOptimizationIgnored(context: Context): Boolean {
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return false
-        return powerManager.isIgnoringBatteryOptimizations(context.packageName)
+        return runCatching { powerManager.isIgnoringBatteryOptimizations(context.packageName) }.getOrDefault(false)
     }
 
     fun isNotificationEnabled(context: Context): Boolean {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager ?: return false
-        return notificationManager.areNotificationsEnabled()
+        return runCatching { notificationManager.areNotificationsEnabled() }.getOrDefault(false)
     }
 
     fun openAutoStartSettings(context: Context): Boolean {
@@ -46,11 +46,11 @@ class BackgroundExecutionCompat(private val profile: DeviceProfile) {
     }
 
     fun openAppDetails(context: Context) {
-        context.startActivity(
+        runCatching { context.startActivity(
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}")).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-        )
+        ) }
     }
 
     fun getBrandTips(): List<String> = when (profile.brand) {

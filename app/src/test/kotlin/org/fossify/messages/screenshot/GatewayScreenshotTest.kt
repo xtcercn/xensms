@@ -241,6 +241,16 @@ capture("fork2756-settings-$suffix.png")
 }
 
 @Test
+fun channelEditor() {
+val context = ApplicationProvider.getApplicationContext<Context>()
+seed(context)
+val inst = ForwardingChannelInstance(id="inst-feishu", channelType=ForwardingChannels.FEISHU_BOT, name="飞书群机器人", enabled=true, configJson="{\"webhook\":\"https://open.feishu.cn/open-apis/bot/v2/hook/test\"}")
+composeRule.setContent { GatewayTheme { org.fossify.messages.ui.compose.forwarding.InstanceEditorDialog(existingInstance=inst, onDismiss={}, onSaved={}) } }
+composeRule.waitForIdle(); Thread.sleep(800)
+capture("xensms-channel-editor.png")
+}
+
+@Test
 fun light() = shootAll("light")
 
 @Test

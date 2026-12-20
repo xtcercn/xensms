@@ -117,6 +117,7 @@ fun ConversationsScreen(
     }
     LaunchedEffect(searchQuery) { conversationsViewModel.search(searchQuery) }
     if (confirmSync) androidx.compose.material3.AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         onDismissRequest = { confirmSync = false }, title = { Text("全量同步历史短信") },
         text = { Text("读取系统短信并补齐本地会话记录，大量历史可能耗时。不会补转发历史短信。普通刷新只刷新会话列表。") },
         confirmButton = { androidx.compose.material3.TextButton(onClick = { confirmSync = false; conversationsViewModel.resyncAll() }) { Text("开始同步") } },
@@ -124,6 +125,7 @@ fun ConversationsScreen(
     deleteTarget?.let { target ->
         val recycle = context.config.useRecycleBin
         androidx.compose.material3.AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onDismissRequest = { deleteTarget = null },
             title = { Text(if (recycle) "删除会话" else "永久删除会话") },
             text = { Text("将删除与“${target.title}”的整个会话及其中全部短信。" +
@@ -236,7 +238,7 @@ fun ConversationsScreen(
                         onClick = onSwitchToClassic,
                         shape = RoundedCornerShape(22.dp),
                         color = BrandGreen.copy(alpha = if (isDark) 0.20f else 0.12f),
-                        modifier = Modifier.height(38.dp)
+                        modifier = Modifier.height(44.dp)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 12.dp),

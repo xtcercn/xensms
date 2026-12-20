@@ -140,6 +140,7 @@ internal fun PersonalizationPanel() {
     }
     dialog?.let { panel ->
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onDismissRequest = { if (!busy) dialog = null },
             title = { Text(stringResource(panel.label)) },
             confirmButton = { TextButton(enabled = !busy, onClick = { dialog = null }) { Text(stringResource(R.string.personal_done)) } },
@@ -208,6 +209,7 @@ internal fun PersonalizationPanel() {
     }
     pending?.let { theme ->
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onDismissRequest = { pending = null },
             title = { Text(stringResource(R.string.personal_preview)) },
             text = {

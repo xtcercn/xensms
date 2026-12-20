@@ -217,8 +217,10 @@ class DeviceCompatibilityActivity : SimpleActivity() {
             hasPermission(Manifest.permission.POST_NOTIFICATIONS)
         val notificationsEnabled = NotificationManagerCompat.from(this).areNotificationsEnabled()
         val notificationChannel = isSmsNotificationChannelEnabled()
-        val battery = (getSystemService(POWER_SERVICE) as PowerManager)
-            .isIgnoringBatteryOptimizations(packageName)
+        val battery = runCatching {
+            (getSystemService(POWER_SERVICE) as? PowerManager)
+                ?.isIgnoringBatteryOptimizations(packageName) == true
+        }.getOrDefault(false)
         val routeLabel = when {
             routedPackage == packageName -> routedPackage
             routedPackage.isNullOrBlank() && defaultSms -> getString(R.string.compatibility_route_role_only)
@@ -590,8 +592,8 @@ class DeviceCompatibilityActivity : SimpleActivity() {
     }
 
     private fun requestUnrestrictedBattery() {
-        val powerManager = getSystemService(POWER_SERVICE) as PowerManager
-        if (powerManager.isIgnoringBatteryOptimizations(packageName)) {
+        val powerManager = getSystemService(POWER_SERVICE) as? PowerManager
+        if (runCatching { powerManager?.isIgnoringBatteryOptimizations(packageName) == true }.getOrDefault(false)) {
             Toast.makeText(this, R.string.compatibility_battery_already_ready, Toast.LENGTH_SHORT).show()
             return
         }
@@ -603,7 +605,9 @@ class DeviceCompatibilityActivity : SimpleActivity() {
     }
 
     private fun openAppDetails() {
-        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+        runCatching {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+        }
     }
 
     private data class CompatibilityState(

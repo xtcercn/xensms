@@ -296,6 +296,7 @@ fun RuleManagementScreen(
                 }
                 if (batchReplayResults != null) {
                     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
                         onDismissRequest = { batchReplayResults = null },
                         title = { Text("最近 20 条真实短信仿真结果") },
                         text = {
@@ -407,6 +408,7 @@ fun RuleManagementScreen(
     // 删除二次确认 Dialog
     if (ruleToDelete != null) {
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { ruleToDelete = null },
             title = { Text("确认删除规则？") },

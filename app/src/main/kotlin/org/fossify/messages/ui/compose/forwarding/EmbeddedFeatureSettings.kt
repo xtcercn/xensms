@@ -230,6 +230,7 @@ private fun AutoReplyRuleDialog(existing: AutoReplyRule?, onSave: (AutoReplyRule
     var delay by remember(existing?.id) { mutableStateOf((existing?.delaySeconds ?: 3).toString()) }
     var simScope by remember(existing?.id) { mutableStateOf(existing?.simScope ?: AutoReplyRule.SIM_SAME) }
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = { Text(if (existing == null) "新建回复规则" else "编辑回复规则") },
@@ -463,6 +464,7 @@ fun MissedCallEmbeddedScreen() {
             )
         }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = {
                 enableOnChannelConfirm = false
@@ -690,6 +692,7 @@ fun LowBatteryEmbeddedScreen() {
             )
         }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { enableOnConfirm = false; choosingChannels = false },
             title = { Text("选择发送通道") },
@@ -1052,6 +1055,7 @@ fun HeartbeatEmbeddedScreen() {
             mutableStateOf(if (hasSelection) selectedIds else enabledInstances.map { it.id }.toSet())
         }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { enableOnConfirm = false; choosingChannels = false },
             title = { Text("选择心跳发送通道") },
@@ -1546,6 +1550,7 @@ fun NotificationForwardEmbeddedScreen() {
             )
         }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { enableOnConfirm = false; choosingChannels = false },
             title = { Text("选择推送通道") },
@@ -1641,6 +1646,7 @@ fun NotificationForwardEmbeddedScreen() {
             .filter { (pkg, label) -> appSearch.isBlank() || pkg.contains(appSearch, true) || label.contains(appSearch, true) }
 
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { choosingPackages = false },
             title = { Text("选择监听目标应用") },
@@ -1739,6 +1745,7 @@ fun NotificationForwardEmbeddedScreen() {
         var routeKeyword by remember { mutableStateOf("") }
         var routeChannelIds by remember { mutableStateOf<Set<String>>(emptySet()) }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { addingAppRoute = false },
             title = { Text("添加按应用独立路由") },

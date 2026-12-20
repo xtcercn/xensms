@@ -257,6 +257,7 @@ class MainActivity : SimpleActivity() {
 
         setContent {
             GatewayTheme {
+                org.fossify.messages.helpers.UpdateCheckHost(BuildConfig.VERSION_NAME)
                 GatewayApp(
                     dashboardViewModel = dvm,
                     messageCenterViewModel = mvm,

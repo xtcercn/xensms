@@ -78,6 +78,7 @@ fun AppearanceSettingsButton(embedded: Boolean = false) {
         }
     }
     if (open) AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         onDismissRequest = { open = false },
         title = { Text("外观与主题") },
         text = editor,

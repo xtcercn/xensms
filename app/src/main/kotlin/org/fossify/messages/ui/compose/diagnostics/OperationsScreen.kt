@@ -174,7 +174,7 @@ fun OperationsContent(
     val powerManager = remember { context.getSystemService(Context.POWER_SERVICE) as? PowerManager }
     val isIgnoringBattery = remember(state.lastUpdated) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
+            runCatching { powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true }.getOrDefault(false)
         } else {
             true
         }
@@ -305,7 +305,7 @@ fun OperationsContent(
                                     },
                                     shape = RoundedCornerShape(12.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = GatewayOrange),
-                                    modifier = Modifier.height(36.dp),
+                                    modifier = Modifier.height(44.dp),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                                 ) {
                                     Text("一键加入", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, softWrap = false)
@@ -357,7 +357,7 @@ fun OperationsContent(
                                 },
                                 shape = RoundedCornerShape(12.dp),
                                 border = BorderStroke(1.dp, if (isDark) DarkOutline else OutlineSoft),
-                                modifier = Modifier.height(36.dp),
+                                modifier = Modifier.height(44.dp),
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp)
                             ) {
                                 Text("直达设置", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = primaryTextColor, maxLines = 1, softWrap = false)
@@ -634,7 +634,7 @@ fun OperationsContent(
                                                 Toast.makeText(context, "内容过大无法写入剪贴板，请使用一键分享", Toast.LENGTH_LONG).show()
                                             }
                                         },
-                                        modifier = Modifier.weight(1f).height(40.dp),
+                                        modifier = Modifier.weight(1f).height(44.dp),
                                         shape = RoundedCornerShape(12.dp),
                                         border = BorderStroke(1.dp, if (isDark) DarkOutline else OutlineSoft),
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
@@ -673,7 +673,7 @@ fun OperationsContent(
                                                 }
                                             }
                                         },
-                                        modifier = Modifier.weight(1f).height(40.dp),
+                                        modifier = Modifier.weight(1f).height(44.dp),
                                         shape = RoundedCornerShape(12.dp),
                                         colors = ButtonDefaults.buttonColors(containerColor = BrandGreen),
                                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
@@ -694,7 +694,7 @@ fun OperationsContent(
                         // 生成/刷新明文体检报告 (默认明文)
                         Button(
                             onClick = { viewModel.exportDiagnosticBundle(encryptWithKeyStore = false) },
-                            modifier = Modifier.weight(1f).height(42.dp),
+                            modifier = Modifier.weight(1f).height(44.dp),
                             shape = RoundedCornerShape(24.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = BrandGreen)
                         ) {
@@ -723,7 +723,7 @@ fun OperationsContent(
                                     }
                                 }
                             },
-                            modifier = Modifier.weight(1f).height(42.dp),
+                            modifier = Modifier.weight(1f).height(44.dp),
                             shape = RoundedCornerShape(24.dp),
                             border = BorderStroke(1.dp, if (isDark) DarkOutline else OutlineSoft)
                         ) {

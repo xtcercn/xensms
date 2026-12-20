@@ -387,13 +387,13 @@ object DeviceCompatHelper {
     }
 
     fun isBatteryOptimizationIgnored(context: Context): Boolean {
-        val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-        return powerManager.isIgnoringBatteryOptimizations(context.packageName)
+        val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return false
+        return runCatching { powerManager.isIgnoringBatteryOptimizations(context.packageName) }.getOrDefault(false)
     }
 
     fun isNotificationEnabled(context: Context): Boolean {
-        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-        return notificationManager.areNotificationsEnabled()
+        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager ?: return false
+        return runCatching { notificationManager.areNotificationsEnabled() }.getOrDefault(false)
     }
 
     fun openAutoStartSettings(context: Context, brand: DeviceBrand = detectBrand()): Boolean {

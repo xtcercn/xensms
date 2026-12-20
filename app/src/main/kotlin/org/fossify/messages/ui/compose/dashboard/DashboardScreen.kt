@@ -166,7 +166,7 @@ fun DashboardScreen(
                         onClick = onOpenMessages,
                         shape = RoundedCornerShape(999.dp),
                         color = BrandGreen.copy(alpha = if (isDark) 0.20f else 0.12f),
-                        modifier = Modifier.height(34.dp)
+                        modifier = Modifier.height(44.dp)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 10.dp),
@@ -930,6 +930,7 @@ fun DashboardContent(
             checkingReason = false
         }
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             modifier = Modifier.navigationBarsPadding(),
             onDismissRequest = { retryConfirmRecord = null },
             title = { Text("手动重试该条转发？", fontWeight = FontWeight.Bold) },
@@ -1118,6 +1119,7 @@ private fun ForwardingRecordDetailDialog(
     }
 
     AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
         modifier = Modifier.navigationBarsPadding(),
         onDismissRequest = onDismiss,
         title = {

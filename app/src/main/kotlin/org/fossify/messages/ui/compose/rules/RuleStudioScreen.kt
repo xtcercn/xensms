@@ -357,7 +357,7 @@ fun RuleStudioScreen(
                                                     border = BorderStroke(0.5.dp, if (isDark) Color(0xFF2E5E3B) else Color(0xFFC7EBD0)),
                                                     modifier = Modifier
                                                         .weight(1f)
-                                                        .height(30.dp)
+                                                        .height(44.dp)
                                                 ) {
                                                     TextButton(
                                                         onClick = {
@@ -525,7 +525,7 @@ fun RuleStudioScreen(
                                         shape = RoundedCornerShape(12.dp),
                                         color = if (isSelected) (if (isDark) Color(0xFF1B3322) else BrandGreenSoft) else (if (isDark) DarkSurface else Color(0xFFF1F5F9)),
                                         border = BorderStroke(1.dp, if (isSelected) BrandGreen else Color.Transparent),
-                                        modifier = Modifier.height(32.dp)
+                                        modifier = Modifier.height(44.dp)
                                     ) {
                                         Row(
                                             modifier = Modifier.padding(horizontal = 10.dp),

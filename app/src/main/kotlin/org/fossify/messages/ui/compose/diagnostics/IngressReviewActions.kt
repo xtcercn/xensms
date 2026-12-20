@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.Dispatchers
@@ -72,6 +73,7 @@ internal fun IngressReviewActions() {
     }
     selected?.let { item ->
         AlertDialog(
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
             onDismissRequest = { selected = null },
             title = { Text("结束这条恢复记录？") },
             text = { Text("结束后不再自动恢复这条记录；不会重新发送，也不会删除系统短信、转发历史或已登记任务。无法确认结果时可以保留待核对。") },

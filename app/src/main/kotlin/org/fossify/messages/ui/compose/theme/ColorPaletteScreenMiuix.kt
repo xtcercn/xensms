@@ -278,7 +278,7 @@ internal fun AestheticAppearanceScreen(
                                 shape = RoundedCornerShape(14.dp),
                                 color = if (selected) primary.copy(alpha = if (isDark) 0.22f else 0.12f) else colors.background,
                                 border = BorderStroke(1.dp, if (selected) primary else outline),
-                                modifier = Modifier.weight(1f).height(40.dp)
+                                modifier = Modifier.weight(1f).height(44.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp)) {
                                     Text(
