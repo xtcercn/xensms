@@ -20,13 +20,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK platform 37
+      # 不再使用 android-actions/setup-android：它默认安装已被 Google 下架的
+      # `tools` 包，在 ubuntu-26.04 runner 上必然失败。runner 镜像已预装
+      # cmdline-tools 20.0 / platforms;android-37.0 / build-tools;37.0.0，直接复用。
+      - name: Use runner-provided Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" || sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          set -e
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK"
+          ls "$SDK/platforms"
+          ls "$SDK/build-tools"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          if ! ls "$SDK/platforms" | grep -qE '^android-37'; then
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+          fi
 
       - name: Restore binary assets not in repo
         run: |

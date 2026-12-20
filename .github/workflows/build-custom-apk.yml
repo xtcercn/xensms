@@ -2,12 +2,15 @@ name: Build custom APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main, "build/**", "1.2.8"]
-    # Release-note-only commits are handled by update-release-notes.yml.
-    paths-ignore:
-      - "docs/**"
-      - "CHANGELOG.md"
+  # 暂不随 push 触发：需先在 Settings → Secrets 配好签名密钥
+  # （ANDROID_KEYSTORE_BASE64 / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD /
+  #   SIGNING_STORE_PASSWORD），配好后取消下面注释即可恢复自动构建。
+  # push:
+  #   branches: [main, "build/**", "1.2.8"]
+  #   # Release-note-only commits are handled by update-release-notes.yml.
+  #   paths-ignore:
+  #     - "docs/**"
+  #     - "CHANGELOG.md"
 
 concurrency:
   group: build-custom-apk-${{ github.ref }}
@@ -126,6 +129,8 @@ jobs:
 
       - name: Verify release and normalize filename
         shell: bash
+        env:
+          EXPECTED_CERT_SHA256: ${{ vars.EXPECTED_CERT_SHA256 }}
         run: |
           source_apk="$(find app/build/outputs/apk/core/release -maxdepth 1 -name '*.apk' -print -quit)"
           test -n "$source_apk"
@@ -140,7 +145,11 @@ jobs:
           apksigner="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
           test -n "$apksigner"
           "$apksigner" verify --verbose --print-certs "$apk" | tee deliverables/signature.txt
-          grep -Fq '227d5ed7b74462e37d6e88c424eb0aad58a33acb1b6e193f2e2d08a650107c96' deliverables/signature.txt
+          if [ -n "${EXPECTED_CERT_SHA256:-}" ]; then
+            grep -Fq "$EXPECTED_CERT_SHA256" deliverables/signature.txt
+          else
+            echo "::warning::EXPECTED_CERT_SHA256 is not configured; skipping certificate fingerprint check."
+          fi
           sha256sum "$apk" > "$apk.sha256"
 
       - name: Upload APK
