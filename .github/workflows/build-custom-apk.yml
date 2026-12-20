@@ -131,7 +131,7 @@ jobs:
           source_apk="$(find app/build/outputs/apk/core/release -maxdepth 1 -name '*.apk' -print -quit)"
           test -n "$source_apk"
           mkdir -p deliverables
-          apk="deliverables/SMS-Forwarder-${{ steps.version.outputs.name }}-release.apk"
+          apk="deliverables/xensms-${{ steps.version.outputs.name }}-release.apk"
           cp "$source_apk" "$apk"
           if unzip -p "$apk" 'classes*.dex' | strings | grep -Fq 'You are using a fake version'; then
             echo 'Blocked: upstream fake-version warning remains in release bytecode.' >&2
@@ -151,10 +151,10 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SMS-Forwarder-${{ steps.version.outputs.name }}-release
+          name: xensms-${{ steps.version.outputs.name }}-release
           path: |
-            deliverables/SMS-Forwarder-${{ steps.version.outputs.name }}-release.apk
-            deliverables/SMS-Forwarder-${{ steps.version.outputs.name }}-release.apk.sha256
+            deliverables/xensms-${{ steps.version.outputs.name }}-release.apk
+            deliverables/xensms-${{ steps.version.outputs.name }}-release.apk.sha256
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -165,7 +165,7 @@ jobs:
         run: |
           version="${{ steps.version.outputs.name }}"
           tag="v$version"
-          apk="deliverables/SMS-Forwarder-$version-release.apk"
+          apk="deliverables/xensms-$version-release.apk"
           checksum="$apk.sha256"
           # Only use a successful GitHub API response. A 404 can emit JSON on stdout,
           # which must never be passed to git as a commit SHA.
@@ -201,6 +201,6 @@ jobs:
             gh release create "$tag" "$apk" "$checksum" \
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
-              --title "短信转发器 $version" \
+              --title "xensms $version" \
               "${notes_args[@]}"
           fi
